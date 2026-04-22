@@ -1,0 +1,248 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0d0910;
+    --bg2:#120b16;
+    --bg3:#1a1023;
+    --border:#2a1a35;
+    --border2:#3d2255;
+
+    --yae:#f4a7c3;
+    --yae2:#e87fa8;
+    --yae3:#c4527e;
+    --yae-dim:#7a2f4e;
+
+    --ei:#8b5cf6;
+    --ei2:#a78bfa;
+    --ei3:#c4b5fd;
+    --ei-glow:#6d28d9;
+
+    --text:#f0eaf8;
+    --muted:#9d8ab0;
+    --hint:#5c4870;
+
+    --mono:'DM Mono',monospace;
+    --serif:'Cormorant Garamond',serif;
+  }
+
+  body{background:var(--bg);color:var(--text);font-family:var(--serif)}
+
+  .bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15}
+  .orb1{width:500px;height:500px;background:var(--ei);top:-100px;right:-100px}
+  .orb2{width:400px;height:400px;background:var(--yae);bottom:-80px;left:-80px}
+  .orb3{width:300px;height:300px;background:var(--ei2);top:50%;left:40%;opacity:0.08}
+
+  .wrap{max-width:880px;margin:0 auto;padding:2rem 1.5rem 5rem;position:relative;z-index:1}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:2rem;border-bottom:1px solid var(--border2)}
+  .logo{font-family:var(--mono);font-size:12px;background:linear-gradient(90deg,var(--yae),var(--ei2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.1em}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.08em;cursor:pointer;transition:color 0.2s}
+  .nav-links a:hover{color:var(--yae)}
+
+  .hero{padding:5rem 0 4rem;position:relative}
+  .hero-badge{font-family:var(--mono);font-size:10px;color:var(--ei3);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2rem;display:flex;align-items:center;gap:0.75rem}
+  .hero-badge::before{content:'';width:32px;height:1px;background:var(--ei)}
+  .hero-name{font-size:clamp(3.5rem,9vw,6.5rem);font-weight:700;line-height:0.9;letter-spacing:-0.02em;margin-bottom:0.25rem;font-style:italic}
+  .hero-name .line1{color:var(--yae)}
+  .hero-name .line2{color:var(--ei2)}
+  .hero-role{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.5rem;margin-top:1.25rem}
+  .hero-sub{font-size:17px;color:var(--muted);max-width:440px;line-height:1.75;margin-bottom:2.5rem;font-style:italic}
+  .hero-actions{display:flex;gap:1rem;align-items:center}
+
+  .btn-primary{background:linear-gradient(135deg,var(--yae3),var(--ei));color:#fff;padding:13px 32px;font-size:13px;font-family:var(--mono);letter-spacing:0.06em;border:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);transition:opacity 0.2s}
+  .btn-primary:hover{opacity:0.85}
+  .btn-ghost{background:transparent;color:var(--muted);padding:13px 32px;font-size:13px;font-family:var(--mono);letter-spacing:0.06em;border:1px solid var(--border2);cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);transition:all 0.2s}
+  .btn-ghost:hover{color:var(--ei3);border-color:var(--ei)}
+
+  .divider{display:flex;align-items:center;gap:1rem;margin:3rem 0 2rem}
+  .divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border2))}
+  .divider-line.rev{background:linear-gradient(90deg,var(--border2),transparent)}
+  .divider-text{font-family:var(--mono);font-size:10px;color:var(--hint);letter-spacing:0.2em;text-transform:uppercase}
+
+  .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:4rem}
+  .stack-item{background:var(--bg2);padding:1.25rem 0.75rem;text-align:center;transition:background 0.2s}
+  .stack-item:hover{background:var(--bg3)}
+  .stack-tag{font-family:var(--mono);font-size:10px;color:var(--hint);display:block;margin-bottom:0.4rem;letter-spacing:0.05em}
+  .stack-name{font-size:14px;font-weight:600;color:var(--text)}
+
+  .projects{display:grid;gap:1px;background:var(--border2);border:1px solid var(--border2);margin-bottom:4rem}
+  .project{background:var(--bg2);padding:2rem;display:grid;grid-template-columns:1fr auto;align-items:start;gap:2rem;cursor:pointer;transition:background 0.25s;position:relative;overflow:hidden}
+  .project::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--yae),var(--ei));opacity:0;transition:opacity 0.3s}
+  .project:hover{background:var(--bg3)}
+  .project:hover::before{opacity:1}
+  .proj-num{font-family:var(--mono);font-size:10px;color:var(--hint);margin-bottom:0.75rem;letter-spacing:0.1em}
+  .proj-title{font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:0.5rem;font-style:italic}
+  .proj-desc{font-size:14px;color:var(--muted);line-height:1.65;max-width:500px}
+  .proj-tags{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap}
+  .proj-tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--border2);color:var(--hint);letter-spacing:0.05em;transition:all 0.2s}
+  .project:hover .proj-tag{border-color:var(--yae-dim);color:var(--yae)}
+  .proj-arrow{font-size:18px;color:var(--hint);transition:all 0.25s;margin-top:4px}
+  .project:hover .proj-arrow{color:var(--yae);transform:translate(3px,-3px)}
+
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;margin-bottom:4rem}
+  .about-text{font-size:16px;color:var(--muted);line-height:1.85;font-style:italic}
+  .about-text strong{color:var(--yae);font-style:normal;font-weight:600}
+  .stats{display:grid;gap:0}
+  .stat-row{display:flex;justify-content:space-between;align-items:baseline;padding:1.25rem 0;border-bottom:1px solid var(--border)}
+  .stat-val{font-size:2.25rem;font-weight:700;font-style:italic;background:linear-gradient(135deg,var(--yae),var(--ei2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stat-label{font-family:var(--mono);font-size:10px;color:var(--hint);letter-spacing:0.1em;text-transform:uppercase}
+
+  .contact-row{display:flex;justify-content:space-between;align-items:center;padding:1.75rem 0;border-top:1px solid var(--border2)}
+  .avail{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--yae);letter-spacing:0.08em}
+  .dot{width:7px;height:7px;background:var(--yae);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(244,167,195,0.4)}50%{opacity:0.5;box-shadow:0 0 0 6px rgba(244,167,195,0)}}
+  .contact-links{display:flex;gap:2rem}
+  .contact-link{font-family:var(--mono);font-size:11px;color:var(--hint);text-decoration:none;cursor:pointer;letter-spacing:0.06em;transition:color 0.2s}
+  .contact-link:hover{color:var(--ei3)}
+
+  .char-accent{position:absolute;right:-1rem;top:0;font-family:var(--mono);font-size:10px;color:var(--border2);writing-mode:vertical-rl;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6}
+
+  @media(max-width:580px){
+    .about-grid{grid-template-columns:1fr}
+    .hero-name{font-size:3.5rem}
+    .project{grid-template-columns:1fr}
+    .proj-arrow{display:none}
+    .char-accent{display:none}
+  }
+</style>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="wrap">
+  <nav>
+    <span class="logo">// dev.portfolio</span>
+    <div class="nav-links">
+      <a>work</a>
+      <a>about</a>
+      <a>contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">full-stack engineer</div>
+    <h1 class="hero-name">
+      <span class="line1">Creative</span><br>
+      <span class="line2">Engineer</span>
+    </h1>
+    <p class="hero-role">Building things that matter</p>
+    <p class="hero-sub">I craft elegant systems and interfaces — precise like a thunder strike, delicate like falling sakura petals.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">View my work</button>
+      <button class="btn-ghost">Download CV</button>
+    </div>
+    <span class="char-accent">yae miko × raiden ei</span>
+  </section>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">tech stack</span>
+    <div class="divider-line rev"></div>
+  </div>
+
+  <div class="stack-grid">
+    <div class="stack-item"><span class="stack-tag">lang</span><span class="stack-name">TypeScript</span></div>
+    <div class="stack-item"><span class="stack-tag">lang</span><span class="stack-name">Python</span></div>
+    <div class="stack-item"><span class="stack-tag">runtime</span><span class="stack-name">Node.js</span></div>
+    <div class="stack-item"><span class="stack-tag">frontend</span><span class="stack-name">React</span></div>
+    <div class="stack-item"><span class="stack-tag">cloud</span><span class="stack-name">AWS</span></div>
+    <div class="stack-item"><span class="stack-tag">db</span><span class="stack-name">PostgreSQL</span></div>
+    <div class="stack-item"><span class="stack-tag">infra</span><span class="stack-name">Docker</span></div>
+    <div class="stack-item"><span class="stack-tag">ci/cd</span><span class="stack-name">GitHub Actions</span></div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">selected work</span>
+    <div class="divider-line rev"></div>
+  </div>
+
+  <div class="projects">
+    <div class="project">
+      <div>
+        <p class="proj-num">01 — 2024</p>
+        <h3 class="proj-title">Realtime Analytics Engine</h3>
+        <p class="proj-desc">A high-throughput data pipeline processing 2M+ events/day with sub-100ms query latency. Built for a Series B SaaS company.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">Kafka</span>
+          <span class="proj-tag">ClickHouse</span>
+          <span class="proj-tag">Redis</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+    <div class="project">
+      <div>
+        <p class="proj-num">02 — 2024</p>
+        <h3 class="proj-title">Developer Workflow CLI</h3>
+        <p class="proj-desc">Open-source toolchain used by 4,000+ developers to automate local environment setup, secrets management, and deployment.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Rust</span>
+          <span class="proj-tag">Shell</span>
+          <span class="proj-tag">AWS</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+    <div class="project">
+      <div>
+        <p class="proj-num">03 — 2023</p>
+        <h3 class="proj-title">E-commerce Platform Rebuild</h3>
+        <p class="proj-desc">Migrated a monolith to microservices, cutting page load time by 60% and enabling the team to ship features 3× faster.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Next.js</span>
+          <span class="proj-tag">TypeScript</span>
+          <span class="proj-tag">GraphQL</span>
+          <span class="proj-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">about</span>
+    <div class="divider-line rev"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a software engineer with <strong>6 years of experience</strong> building production systems across startups and mid-sized companies. I care about code that's readable, architecture that scales, and teams that ship without burning out.</p>
+      <br>
+      <p>Currently open to <strong>full-time or contract roles</strong> in backend or full-stack engineering — especially within product-led teams solving interesting problems.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-row">
+        <span class="stat-label">years exp.</span>
+        <span class="stat-val">6</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">projects shipped</span>
+        <span class="stat-val">40+</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">open source stars</span>
+        <span class="stat-val">2.1k</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-row">
+    <div class="avail"><span class="dot"></span> open to work</div>
+    <div class="contact-links">
+      <a class="contact-link">github</a>
+      <a class="contact-link">linkedin</a>
+      <a class="contact-link">email</a>
+      <a class="contact-link">twitter/x</a>
+    </div>
+  </div>
+</div>
